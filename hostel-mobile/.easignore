@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+.git/
+.claude/
+dist/
+web-build/
+android/
+ios/
+*.log
+*.jks
+*.pem
+*.key
+.env
+.env.*
+!.env.example

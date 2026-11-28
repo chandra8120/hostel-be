@@ -1,24 +1,17 @@
 {
   "expo": {
-    "name": "hostel-mobile",
+    "name": "Hostel Manager",
     "slug": "hostel-mobile",
+    "scheme": "hostelmanager",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "platforms": ["android"],
+    "plugins": ["expo-router"],
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "package": "com.chandra.hostelmanager",
+      "versionCode": 1
     }
   }
 }

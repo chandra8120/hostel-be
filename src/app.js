@@ -6,6 +6,7 @@ import notFound from './middleware/not-found.js';
 
 const allowedOrigins = [
   'http://localhost:5173',
+  'https://hostel-fe-seven.vercel.app',
   // Add deployed frontend origins here, without a trailing slash.
   ...(process.env.CORS_ORIGINS ?? '').split(',').map(origin => origin.trim()).filter(Boolean),
 ];

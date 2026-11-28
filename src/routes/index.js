@@ -1,0 +1,20 @@
+import express from 'express';
+import mongoose from 'mongoose';
+import session from './session.router.js';
+import residents from './residents.router.js';
+import finance from './finance.router.js';
+import operations from './operations.router.js';
+import portal from './portal.router.js';
+import auth, { branchScope } from '../middleware/auth.js';
+const router = express.Router();
+router.get('/health', (req, res) => res.json({ status: 'ok' }));
+router.get('/ready', (req, res) => res.status(mongoose.connection.readyState === 1 ? 200 : 503).json({ ready: mongoose.connection.readyState === 1 }));
+router.use(session);
+router.use('/portal', portal);
+const privateRoutes = express.Router();
+privateRoutes.use(auth, branchScope);
+privateRoutes.use(residents, finance, operations);
+// Legacy APIs are retired instead of exposing unscoped reads or mutations.
+privateRoutes.use(['/contact', '/phonepay', '/break-fast', '/lunch', '/dinner'], (req, res) => res.status(410).json({ message: 'Use admissions, payments and menus in the upgraded workspace' }));
+router.use((req, res, next) => /^\/(students|rooms|fees|payments|expenses|reports|exports|reminders|complaints|notices|menus|meal-opt-outs|visitors|leaves|admissions|audit|contact|phonepay|break-fast|lunch|dinner)(\/|$)/.test(req.path) ? privateRoutes(req, res, next) : next());
+export default router;

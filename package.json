@@ -1,5 +1,17 @@
 {
   "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test",
+    "check": "node scripts/check-syntax.js",
+    "test:replica": "node scripts/local-replica.js",
+    "bootstrap": "node scripts/bootstrap-owner.js",
+    "migrate": "node scripts/migrate-organization.js",
+    "indexes": "node scripts/create-indexes.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
@@ -7,8 +19,15 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.13.0",
-    "multer": "^1.4.5-lts.2",
-    "nodemailer": "^6.10.0",
+    "multer": "^2.5.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.0",
+    "ws": "^8.22.2"
+  },
+  "devDependencies": {
     "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

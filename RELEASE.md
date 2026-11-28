@@ -46,7 +46,7 @@ Set `MONGODB_URI`, strong `JWT_SECRET`, `TZ` and `CORS_ORIGINS` using `.env.exam
 
 ## Hosting
 
-Backend: deploy this Dockerfile or a Node 24 process running `npm start`; supply environment variables through the hosting secret manager. `PORT` defaults to 4000. Route HTTPS to the process, use `/ready` for readiness and `/health` for liveness, and retain process logs without request bodies/tokens. Production requires a random JWT secret of at least 32 characters and `CORS_ORIGINS` containing exact HTTPS frontend origins with no trailing slash. MongoDB must use credentials, restricted network access and transactions. Create indexes as a release step, not on every production startup.
+Backend: deploy this Dockerfile or use Node 24 with `npm ci --omit=dev` as the build command and `npm start` as the start command. Supply environment variables through the hosting secret manager. `PORT` defaults to 4000. Route HTTPS to the process, use `/ready` for readiness and `/health` for liveness, and retain process logs without request bodies/tokens. Production requires a random JWT secret of at least 32 characters and `CORS_ORIGINS` containing exact HTTPS frontend origins with no trailing slash. MongoDB must use credentials, restricted network access and transactions. Create indexes as a release step, not on every production startup.
 
 Frontend: in `../hostel-frontend`, set `VITE_API_URL` to the backend HTTPS origin, run `npm ci` and `npm run build`, publish `dist` on a static host with SPA rewrites. `_redirects` supports Netlify-style hosting and `vercel.json` supplies Vercel rewrites. Do not serve `sw.js` with a long-lived cache header. The API must remain separately deployed; Sites/static hosting does not run this Express/MongoDB backend.
 
